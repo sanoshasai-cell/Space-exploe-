@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPACE EXPLORER | Discover the Universe</title>
+<style>
+:root{--bg:#050816;--panel:#101a32;--text:#f4f7ff;--muted:#a9b6d3;--cyan:#64e6ff;--violet:#9d8cff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(2px 2px at 10% 20%,#fff 99%,transparent),radial-gradient(1px 1px at 80% 30%,#fff 99%,transparent),radial-gradient(2px 2px at 60% 70%,#fff 99%,transparent),radial-gradient(1px 1px at 30% 85%,#fff 99%,transparent),radial-gradient(1px 1px at 90% 90%,#fff 99%,transparent);background-size:280px 230px;opacity:.7;animation:twinkle 5s infinite alternate}
+@keyframes twinkle{from{opacity:.35}to{opacity:.9}}
+header{position:fixed;top:0;width:100%;z-index:10;background:#050816d9;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff18}
+nav{max-width:1180px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-weight:900;letter-spacing:3px;color:var(--cyan);font-size:18px}.links{display:flex;gap:8px;flex-wrap:wrap}
+.links button{background:transparent;border:0;color:#dbe6ff;padding:10px 12px;border-radius:20px;cursor:pointer;font-size:13px}.links button:hover,.links button.active{background:#64e6ff20;color:var(--cyan)}
+main{padding-top:70px}.page{display:none;min-height:calc(100vh - 70px);animation:fade .45s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{min-height:calc(100vh - 70px);display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:80px 20px;background:radial-gradient(ellipse at 50% 65%,#173b67 0%,#0b1530 28%,#050816 68%)}
+.planet{position:absolute;width:260px;height:260px;border-radius:50%;right:10%;top:17%;background:radial-gradient(circle at 30% 28%,#d8eaff,#3979ae 28%,#10244d 68%,#050816 100%);box-shadow:0 0 75px #4bbdff55;animation:float 8s ease-in-out infinite}
+.planet:after{content:"";position:absolute;width:390px;height:85px;border:12px solid #b7a6ff99;border-left-color:#b7a6ff33;border-right-color:#b7a6ff55;border-radius:50%;transform:rotate(-22deg);top:85px;left:-65px}
+@keyframes float{50%{transform:translateY(-22px) rotate(5deg)}}
+.hero-content{position:relative;z-index:2;max-width:850px}.eyebrow{color:var(--cyan);letter-spacing:5px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(42px,8vw,86px);line-height:.98;margin:18px 0;background:linear-gradient(90deg,#fff,#8cecff,#b9a8ff);-webkit-background-clip:text;color:transparent}
+.hero p{font-size:18px;line-height:1.7;color:#c2cee7;max-width:650px;margin:22px auto 30px}
+.btn{display:inline-block;border:0;border-radius:30px;padding:14px 22px;background:linear-gradient(90deg,#49cfff,#9c8cff);color:#07101f;font-weight:800;text-decoration:none;cursor:pointer;margin:5px}
+.btn.secondary{background:transparent;border:1px solid #64e6ff;color:var(--cyan)}
+.wrap{max-width:1180px;margin:auto;padding:58px 22px 80px}.section-head{text-align:center;margin-bottom:34px}.section-head h2{font-size:clamp(30px,5vw,48px);margin:8px 0}.section-head p{color:var(--muted);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}.card{background:linear-gradient(145deg,#14213d,#0b1226);border:1px solid #ffffff17;border-radius:18px;padding:23px;box-shadow:0 12px 35px #0003}.card h3{margin:8px 0 10px}.card p{color:var(--muted);line-height:1.65;font-size:14px}.tag{display:inline-block;color:var(--cyan);font-size:11px;letter-spacing:1.5px;font-weight:bold;text-transform:uppercase}
+.card a{color:var(--cyan);text-decoration:none;font-weight:bold;font-size:13px}.card a:hover{text-decoration:underline}
+.icon{font-size:32px}.banner{border-radius:22px;padding:30px;background:linear-gradient(110deg,#153c5c,#29214f);margin:24px 0;border:1px solid #ffffff20}
+.video-thumb{height:145px;border-radius:12px;background:linear-gradient(135deg,#173f68,#432d73);display:grid;place-items:center;font-size:44px;margin-bottom:16px}
+.gallery img{width:100%;height:185px;object-fit:cover;border-radius:12px;margin-bottom:12px;background:#17233d}
+footer{text-align:center;padding:28px;color:#7f8eac;border-top:1px solid #ffffff16;font-size:12px}
+.note{font-size:12px;color:#8fa0c2;line-height:1.6}.mission-list{padding-left:18px;color:#c4d0e8;line-height:1.9}
+@media(max-width:650px){nav{align-items:flex-start;flex-direction:column}.links{width:100%;justify-content:space-between}.links button{padding:8px 7px;font-size:12px}.planet{width:150px;height:150px;right:-25px;top:20%}.planet:after{width:230px;height:48px;top:50px;left:-40px;border-width:7px}.hero p{font-size:16px}}
+</style>
+</head>
+<body>
+<header><nav><div class="logo">✦ SPACE EXPLORER</div><div class="links">
+<button class="active" onclick="showPage('home',this)">HOME</button>
+<button onclick="showPage('agencies',this)">AGENCIES</button>
+<button onclick="showPage('discoveries',this)">DISCOVERIES</button>
+<button onclick="showPage('gallery',this)">GALLERY</button>
+</div></nav></header>
+<main>
+<section id="home" class="page active">
+<div class="hero"><div class="planet"></div><div class="hero-content">
+<div class="eyebrow">A JOURNEY BEYOND EARTH</div><h1>EXPLORE THE<br>INFINITE UNIVERSE</h1>
+<p>Discover planets, distant galaxies, bold space missions and the people pushing the boundaries of human knowledge.</p>
+<button class="btn" onclick="showPage('discoveries')">START EXPLORING ↗</button>
+<button class="btn secondary" onclick="showPage('gallery')">VIEW SPACE GALLERY</button>
+</div></div>
+<div class="wrap"><div class="section-head"><span class="tag">THE BIG PICTURE</span><h2>Space is waiting</h2><p>From our home planet to the edge of the observable universe, every mission reveals something new.</p></div>
+<div class="grid">
+<div class="card"><div class="icon">🌍</div><h3>Our Solar System</h3><p>Explore the Sun, eight planets, moons, asteroids and comets that share our cosmic neighbourhood.</p><a href="https://science.nasa.gov/solar-system/" target="_blank">Explore NASA Solar System ↗</a></div>
+<div class="card"><div class="icon">🔭</div><h3>Deep Space</h3><p>Look beyond our galaxy at nebulae, black holes, distant stars and billions of galaxies.</p><a href="https://science.nasa.gov/universe/" target="_blank">Explore the Universe ↗</a></div>
+<div class="card"><div class="icon">🚀</div><h3>Human Exploration</h3><p>Learn how astronauts, robotic explorers and powerful launch vehicles help us reach new worlds.</p><a href="https://www.nasa.gov/humans-in-space/" target="_blank">Explore Human Spaceflight ↗</a></div>
+</div></div>
+</section>
+
+<section id="agencies" class="page"><div class="wrap">
+<div class="section-head"><span class="tag">THE PEOPLE & ORGANIZATIONS</span><h2>Who explores space?</h2><p>Meet major space agencies, private space companies and pioneering researchers.</p></div>
+<div class="grid">
+<div class="card"><div class="icon">🌐</div><span class="tag">United States</span><h3>NASA</h3><p>The National Aeronautics and Space Administration leads science, robotic exploration, Earth observation and human spaceflight.</p><ul class="mission-list"><li>Artemis lunar exploration</li><li>James Webb Space Telescope</li><li>Mars rovers and planetary missions</li></ul><a href="https://www.nasa.gov/missions/" target="_blank">Official NASA missions ↗</a></div>
+<div class="card"><div class="icon">🇮🇳</div><span class="tag">India</span><h3>ISRO</h3><p>The Indian Space Research Organisation develops launch vehicles, satellites and ambitious science missions.</p><ul class="mission-list"><li>Chandrayaan lunar programme</li><li>Aditya-L1 solar observatory</li><li>Gaganyaan human spaceflight programme</li></ul><a href="https://www.isro.gov.in/" target="_blank">Official ISRO website ↗</a> · <a href="https://www.isro.gov.in/SpacecraftMissions.html" target="_blank">Spacecraft missions ↗</a></div>
+<div class="card"><div class="icon">🚀</div><span class="tag">Private space company</span><h3>SpaceX</h3><p>SpaceX builds reusable rockets and spacecraft, launches satellites and works on Starship for future Moon and Mars missions.</p><ul class="mission-list"><li>Falcon 9 and Dragon</li><li>Starship flight tests</li><li>Reusable launch systems</li></ul><a href="https://www.spacex.com/" target="_blank">Official SpaceX website ↗</a> · <a href="https://www.spacex.com/launches/" target="_blank">Launch updates ↗</a></div>
+</div>
+<div class="banner"><span class="tag">SCIENTISTS & EXPLORERS</span><h2>People behind the discoveries</h2><p>Explore the work of Kalpana Chawla, Rakesh Sharma, Sunita Williams, Neil Armstrong, Katherine Johnson, Carl Sagan and many more.</p><a href="https://www.nasa.gov/people/" target="_blank">Discover NASA people ↗</a></div>
+<p class="note">Mission information changes frequently. Follow the official agency links for the latest confirmed status and schedules.</p>
+</div></section>
+
+<section id="discoveries" class="page"><div class="wrap">
+<div class="section-head"><span class="tag">WHAT HAVE WE EXPLORED?</span><h2>Our discoveries so far</h2><p>A quick guide to places and phenomena humans have studied using astronauts, spacecraft, landers and telescopes.</p></div>
+<div class="grid">
+<div class="card"><div class="icon">🌙</div><h3>The Moon</h3><p>Humans have walked on the Moon. Robotic missions have mapped its surface, studied its minerals and explored the lunar south-polar region.</p><a href="https://science.nasa.gov/moon/" target="_blank">Moon exploration ↗</a></div>
+<div class="card"><div class="icon">🔴</div><h3>Mars</h3><p>Orbiters, landers and rovers have studied Martian rocks, climate, ancient water environments and the possibility of past microbial habitability.</p><a href="https://science.nasa.gov/mars/" target="_blank">Mars exploration ↗</a></div>
+<div class="card"><div class="icon">🪐</div><h3>Outer Planets</h3><p>Robotic spacecraft have visited Jupiter, Saturn, Uranus and Neptune, revealing giant storms, rings and fascinating icy moons.</p><a href="https://science.nasa.gov/solar-system/planets/" target="_blank">Planet guide ↗</a></div>
+<div class="card"><div class="icon">☀️</div><h3>The Sun</h3><p>Solar observatories study solar flares, the solar wind and space weather that can affect satellites and technology on Earth.</p><a href="https://science.nasa.gov/sun/" target="_blank">Sun science ↗</a></div>
+<div class="card"><div class="icon">🌌</div><h3>Galaxies & Black Holes</h3><p>Space telescopes observe galaxies across cosmic history and study regions where gravity is extraordinarily strong.</p><a href="https://science.nasa.gov/universe/galaxies/" target="_blank">Galaxy discoveries ↗</a></div>
+<div class="card"><div class="icon">🛰️</div><h3>Beyond Our Solar System</h3><p>Thousands of exoplanets have been confirmed. Telescopes analyse distant worlds and search for clues about their atmospheres.</p><a href="https://science.nasa.gov/exoplanets/" target="_blank">Explore exoplanets ↗</a></div>
+</div>
+<div class="banner"><span class="tag">WATCH & LEARN</span><h2>Free space videos on YouTube</h2><p>These links open free videos and documentaries from official space channels. Availability depends on the channel and region.</p>
+<div class="grid">
+<div class="card"><div class="video-thumb">▶</div><h3>NASA – Space documentaries</h3><p>Official NASA videos, missions and science explainers.</p><a href="https://www.youtube.com/@NASA/search?query=space%20documentary" target="_blank">Watch on YouTube ↗</a></div>
+<div class="card"><div class="video-thumb">▶</div><h3>ISRO – Mission videos</h3><p>Launches, Chandrayaan, Aditya-L1 and Indian space science.</p><a href="https://www.youtube.com/@isroofficial/search?query=space%20mission" target="_blank">Watch on YouTube ↗</a></div>
+<div class="card"><div class="video-thumb">▶</div><h3>SpaceX – Starship & launches</h3><p>Rocket launches, flight tests and spacecraft development.</p><a href="https://www.youtube.com/@SpaceX/search?query=Starship" target="_blank">Watch on YouTube ↗</a></div>
+</div>
+</div>
+</div></section>
+
+<section id="gallery" class="page"><div class="wrap">
+<div class="section-head"><span class="tag">THE UNIVERSE IN PICTURES</span><h2>Space photo gallery</h2><p>Explore real astronomy and mission photographs from trusted public science collections.</p></div>
+<div class="grid gallery">
+<div class="card"><img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=85" alt="Colourful nebula"><h3>Nebulae & star nurseries</h3><p>Clouds of gas and dust where stars form.</p><a href="https://science.nasa.gov/mission/hubble/multimedia/" target="_blank">NASA image collection ↗</a></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=85" alt="Earth from space"><h3>Earth from space</h3><p>Our home planet seen from orbit.</p><a href="https://earthobservatory.nasa.gov/images" target="_blank">NASA Earth Observatory ↗</a></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=900&q=85" alt="Planet in space"><h3>Planets & moons</h3><p>Worlds in our Solar System.</p><a href="https://science.nasa.gov/solar-system/resources/solar-system-images/" target="_blank">NASA Solar System images ↗</a></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=85" alt="Astronaut in space"><h3>Astronauts & missions</h3><p>People and machines exploring space.</p><a href="https://images.nasa.gov/" target="_blank">NASA Image & Video Library ↗</a></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=900&q=85" alt="Galaxy stars"><h3>Galaxies & deep space</h3><p>Vast collections of stars and cosmic structures.</p><a href="https://webbtelescope.org/resource-gallery/images" target="_blank">James Webb image gallery ↗</a></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=900&q=85" alt="Rocket launch"><h3>Rockets & launches</h3><p>Launch vehicles carrying science into space.</p><a href="https://www.isro.gov.in/Gallery.html" target="_blank">ISRO gallery ↗</a></div>
+</div>
+<div class="banner"><h2>Want even more images?</h2><p>Search thousands of mission images, videos and audio files in NASA's official multimedia library.</p><a class="btn" href="https://images.nasa.gov/" target="_blank">OPEN NASA MEDIA LIBRARY ↗</a></div>
+<p class="note">Gallery preview photos are loaded from Unsplash. The links under each image lead to official space-agency image collections. Check each source's usage terms and credit requirements before republishing images.</p>
+</div></section>
+</main>
+<footer>SPACE EXPLORER · Learn • Discover • Imagine<br><br>Educational fan project. NASA, ISRO and SpaceX names and marks belong to their respective owners.</footer>
+<script>
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.links button').forEach(b=>b.classList.remove('active'));
+ if(button) button.classList.add('active');
+ else {const b=[...document.querySelectorAll('.links button')].find(x=>x.textContent.toLowerCase().startsWith(id.slice(0,4)));if(b)b.classList.add('active')}
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body></html>
